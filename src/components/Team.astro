@@ -6,36 +6,24 @@ import socialMediaHandlers from "../data/social-media-handlers.json";
 import mentors from "../data/mentors.json";
 import organizers from "../data/organizers.json";
 
-const batch2026 = [
-  ...leaders.map((member) => ({
+const hiddenBatch2027Names = new Set([
+  "Atulya Kumar",
+  "Deepti kumari",
+  "Gaurav singh",
+  "Harshvardhan Raj",
+  "Sanjeev Kr. Pandit",
+  "Sepal Sagar",
+  "Shivesh Kumar Jha",
+  "Vivek Kr. Gupta",
+]);
+
+const batch2027 = organizers
+  .filter((member) => !hiddenBatch2027Names.has(member.name))
+  .map((member) => ({
     name: member.name,
-    role:
-      member.designation === "Student Chief Coordinator"
-        ? "SCO 2026"
-        : member.designation === "Joint Student Chief Coordinator"
-          ? "Joint SCO 2026"
-          : member.designation,
-    department: member.collegeYrDept.replace("Final Yr. ", "B.Tech "),
-  })),
-  ...socialMediaHandlers.map((member) => ({
-    name: member.name,
-    role: `Social Media Handler - ${member.socialName}`,
-    department: member.collegeYrDept.replace("Final Yr. ", "B.Tech "),
-  })),
-  ...mentors.map((member) => ({
-    name: member.name,
-    role: member.isLeadRole ? member.leadRole : "",
+    role: "",
     department: member.department,
-  })),
-  ...organizers.map((member) => ({
-    name: member.name,
-    role: member.isLeadRole ? member.leadRole : "",
-    department: member.department,
-  })),
-].filter(
-  (member, index, members) =>
-    members.findIndex((candidate) => candidate.name === member.name) === index,
-);
+  }));
 ---
 
 <section id="team" class="section">
@@ -99,9 +87,6 @@ const batch2026 = [
         {
           founders.map((founder) => (
             <div class="member-card compact">
-              <div class="member-avatar small">
-                <img src={founder.imgUrl} alt={founder.designation} />
-              </div>
               <div class="member-info">
                 <h4>{founder.name}</h4>
                 <p class="member-role">{founder.designation}, CyberCell</p>
@@ -117,9 +102,6 @@ const batch2026 = [
         {
           faculties.map((faculty) => (
             <div class="member-card compact">
-              <div class="member-avatar small">
-                <img src={faculty.imgUrl} alt="Events Head" />
-              </div>
               <div class="member-info">
                 <h4>{faculty.name}</h4>
                 <p class="member-role">{faculty.designation}</p>
@@ -131,10 +113,10 @@ const batch2026 = [
     </div>
 
     <div class="category batch-category">
-      <h3 class="category-title">Batch 2026</h3>
+      <h3 class="category-title">Batch 2027</h3>
       <div class="team-grid batch-grid">
         {
-          batch2026.map((member) => (
+          batch2027.map((member) => (
             <div class="member-card compact">
               <div class="member-info">
                 <h4>{member.name}</h4>

@@ -1,6 +1,41 @@
 ---
 import founders from "../data/founders.json";
 import faculties from "../data/faculties.json";
+import leaders from "../data/club-leaders.json";
+import socialMediaHandlers from "../data/social-media-handlers.json";
+import mentors from "../data/mentors.json";
+import organizers from "../data/organizers.json";
+
+const batch2026 = [
+  ...leaders.map((member) => ({
+    name: member.name,
+    role:
+      member.designation === "Student Chief Coordinator"
+        ? "SCO 2026"
+        : member.designation === "Joint Student Chief Coordinator"
+          ? "Joint SCO 2026"
+          : member.designation,
+    department: member.collegeYrDept.replace("Final Yr. ", "B.Tech "),
+  })),
+  ...socialMediaHandlers.map((member) => ({
+    name: member.name,
+    role: `Social Media Handler - ${member.socialName}`,
+    department: member.collegeYrDept.replace("Final Yr. ", "B.Tech "),
+  })),
+  ...mentors.map((member) => ({
+    name: member.name,
+    role: member.isLeadRole ? member.leadRole : "",
+    department: member.department,
+  })),
+  ...organizers.map((member) => ({
+    name: member.name,
+    role: member.isLeadRole ? member.leadRole : "",
+    department: member.department,
+  })),
+].filter(
+  (member, index, members) =>
+    members.findIndex((candidate) => candidate.name === member.name) === index,
+);
 ---
 
 <section id="team" class="section">
@@ -94,6 +129,23 @@ import faculties from "../data/faculties.json";
         }
       </div>
     </div>
+
+    <div class="category batch-category">
+      <h3 class="category-title">Batch 2026</h3>
+      <div class="team-grid batch-grid">
+        {
+          batch2026.map((member) => (
+            <div class="member-card compact">
+              <div class="member-info">
+                <h4>{member.name}</h4>
+                {member.role ? <p class="member-role">{member.role}</p> : <br />}
+                <p class="member-department">{member.department}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
   </div>
 
   <div class="join-team">
@@ -123,6 +175,10 @@ import faculties from "../data/faculties.json";
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: var(--space-6);
+  }
+
+  .batch-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 
   .member-card {
@@ -198,6 +254,11 @@ import faculties from "../data/faculties.json";
     text-transform: uppercase;
     font-size: 0.875rem;
     letter-spacing: 0.05em;
+  }
+
+  .member-department {
+    color: var(--text-secondary);
+    margin-bottom: 0;
   }
 
   .member-bio {

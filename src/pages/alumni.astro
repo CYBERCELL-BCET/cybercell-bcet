@@ -7,6 +7,46 @@ import alumni2025 from "../data/alumni/2025.json";
 import alumni2024 from "../data/alumni/2024.json";
 import alumni2023 from "../data/alumni/2023.json";
 import alumni2022 from "../data/alumni/2022.json";
+import leaders from "../data/club-leaders.json";
+import socialMediaHandlers from "../data/social-media-handlers.json";
+import mentors from "../data/mentors.json";
+
+const normalizeName = (name) =>
+  name.toLowerCase().replace("garai", "gorai").trim();
+
+const alreadyListedNames = new Set(
+  [...leaders, ...socialMediaHandlers].map((member) =>
+    normalizeName(member.name),
+  ),
+);
+
+const alumni2026 = [
+  ...leaders.map((member) => ({
+    name: member.name,
+    role:
+      member.designation === "Student Chief Coordinator"
+        ? "SCO 2026"
+        : member.designation === "Joint Student Chief Coordinator"
+          ? "Joint SCO 2026"
+          : member.designation,
+    department: member.collegeYrDept.replace("Final Yr. ", "B.Tech "),
+  })),
+  ...socialMediaHandlers.map((member) => ({
+    name: member.name,
+    role: `Social Media Handler - ${member.socialName}`,
+    department: member.collegeYrDept.replace("Final Yr. ", "B.Tech "),
+  })),
+  ...mentors
+    .filter((member) => !alreadyListedNames.has(normalizeName(member.name)))
+    .map((member) => ({
+      name: member.name,
+      role: member.isLeadRole ? member.leadRole : "",
+      department: member.department,
+    })),
+].filter(
+  (member, index, members) =>
+    members.findIndex((candidate) => candidate.name === member.name) === index,
+);
 ---
 
 <Layout
@@ -31,7 +71,31 @@ import alumni2022 from "../data/alumni/2022.json";
     <!-- Core Team Members -->
     <section class="section core-team-section">
       <div class="container">
+        <!-- Batch 2026 -->
+        <div class="section-header">
+          <h2 class="section-title">Batch 2026</h2>
+        </div>
+        <div class="core-team-grid">
+          {
+            alumni2026.map((alumnus) => (
+              <div class="member-card mini card">
+                <div class="member-info">
+                  <h5>{alumnus.name}</h5>
+                  {alumnus.role ? (
+                    <p class="member-role">{alumnus.role}</p>
+                  ) : (
+                    <br />
+                  )}
+                  <p class="member-role">{alumnus.department}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
         <!-- Batch 2025 -->
+        <br />
+        <br />
         <div class="section-header">
           <h2 class="section-title">Batch 2025</h2>
         </div>

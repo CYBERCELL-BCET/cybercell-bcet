@@ -5,8 +5,33 @@ import Footer from "../components/Footer.astro";
 
 import leaders from "../data/club-leaders.json";
 import socialMediaHandlers from "../data/social-media-handlers.json";
-import mentors from "../data/mentors.json";
 import organizers from "../data/organizers.json";
+
+const recentOrganizers = [
+  { name: "Krish Harry", department: "B.Tech CSE" },
+  { name: "Priyanshu Shahi", department: "B.Tech CSE" },
+  { name: "Riya Kumari", department: "B.Tech CSE" },
+  { name: "Ritika kumari", department: "B.Tech CSE" },
+  { name: "Prity Bhagat", department: "BCA" },
+  { name: "Aniruddha Mukherjee", department: "B.Tech CSE" },
+  { name: "Abhinav Anand", department: "B.Tech CSE" },
+  { name: "Deep Manna", department: "B.Tech CSE" },
+  { name: "Seaddha Dutta", department: "BBA" },
+  { name: "Agniv Shee", department: "B.Tech CSE (AI-ML)" },
+  { name: "Kushagra Kumar", department: "B.Tech CSE" },
+  { name: "Shyamapada Dhan", department: "B.Tech CSE" },
+];
+
+const hiddenMentorNames = new Set([
+  "Atulya Kumar",
+  "Deepti kumari",
+  "Gaurav singh",
+  "Harshvardhan Raj",
+  "Sanjeev Kr. Pandit",
+  "Sepal Sagar",
+  "Shivesh Kumar Jha",
+  "Vivek Kr. Gupta",
+]);
 ---
 
 <Layout
@@ -140,7 +165,9 @@ import organizers from "../data/organizers.json";
 
         <div class="core-team-grid">
           {
-            mentors.map((mentor) => (
+            organizers
+              .filter((mentor) => !hiddenMentorNames.has(mentor.name))
+              .map((mentor) => (
               <div class="member-card mini card">
                 {/* {mentor.imgUrl && (
                   <div class="member-avatar mini">
@@ -152,7 +179,7 @@ import organizers from "../data/organizers.json";
                   <p class="member-role">{mentor.department}</p>
                 </div>
               </div>
-            ))
+              ))
           }
         </div>
 
@@ -163,7 +190,7 @@ import organizers from "../data/organizers.json";
         </div>
         <div class="core-team-grid">
           {
-            organizers.map((organizer) => (
+            recentOrganizers.map((organizer) => (
               <div class="member-card mini card">
                 <div class="member-info">
                   <h5>{organizer.name}</h5>

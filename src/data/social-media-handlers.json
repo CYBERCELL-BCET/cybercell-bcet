@@ -1,22 +1,22 @@
 [
     {
-        "name": "Pawan Raj Singh",
+        "name": "Suman Kumari",
         "socialName": "LinkedIn",
         "collegeYrDept": "Final Yr. CSE",
         "description": "Organizing and managing all club events and workshops.",
         "imageUrl": "/pawan-raj-singh.jpg"
     },
     {
-        "name": "Mouli Sarkar",
+        "name": "Utsav Kishore Ojha",
         "socialName": "Instagram",
-        "collegeYrDept": "Final Yr. IT",
+        "collegeYrDept": "Final Yr. CSE",
         "description": "Organizing and managing all club events and workshops.",
         "imageUrl": "/mouli-sarkar.jpg"
     },
     {
-        "name": "Supriyo Gorai",
+        "name": "Sameer Kumar",
         "socialName": "Facebook",
-        "collegeYrDept": "Final Yr. IT",
+        "collegeYrDept": "Final Yr. CSE",
         "description": "Organizing and managing all club events and workshops.",
         "imageUrl": "/supriyo-gorai.jpg"
     }

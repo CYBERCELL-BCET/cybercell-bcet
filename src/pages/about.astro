@@ -1599,13 +1599,13 @@ const timelineMilestones = [...historicalMilestones, ...eventMilestones]
     }
 
     .timeline-shell {
-      max-height: none;
+      max-height: 620px;
       overflow: hidden;
       padding: 0.35rem;
       border-radius: 24px;
       backdrop-filter: blur(12px) saturate(135%);
       -webkit-backdrop-filter: blur(12px) saturate(135%);
-      overscroll-behavior: auto;
+      overscroll-behavior: contain;
     }
 
     .timeline-scroll-hint {
@@ -1616,10 +1616,11 @@ const timelineMilestones = [...historicalMilestones, ...eventMilestones]
     }
 
     .timeline-track {
-      max-height: none;
-      overflow: visible;
+      max-height: 550px;
+      overflow-x: hidden;
+      overflow-y: auto;
       padding-right: 0.25rem;
-      overscroll-behavior: auto;
+      overscroll-behavior: contain;
     }
 
     .level-1,

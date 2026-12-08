@@ -68,8 +68,8 @@
             </div>
           </div>
           <div class="floating-elements">
-            <div class="floating-icon lock">🔒</div>
-            <div class="floating-icon key">🔑</div>
+            <div class="floating-icon lock">&lt;/&gt;</div>
+            <div class="floating-icon key">[ ]</div>
           </div>
         </div>
       </div>
@@ -92,8 +92,35 @@
     display: flex;
     align-items: center;
     position: relative;
-    padding-top: 80px;
+    padding: clamp(7rem, 12vw, 9rem) 0 clamp(4rem, 8vw, 7rem);
     overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black, transparent 82%);
+    opacity: 0.75;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -120px;
+    top: 18%;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.2);
+    filter: blur(90px);
+    pointer-events: none;
   }
 
   .hero-content {
@@ -104,7 +131,7 @@
   }
 
   .hero-title {
-    font-size: 4rem;
+    font-size: clamp(3rem, 7vw, 5.75rem);
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: var(--space-6);
@@ -122,7 +149,8 @@
   }
 
   .hero-subtitle {
-    font-size: 1.25rem;
+    max-width: 620px;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
     color: var(--text-secondary);
     margin-bottom: var(--space-8);
     line-height: 1.6;
@@ -136,6 +164,12 @@
 
   .stat {
     text-align: center;
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   .stat-number {
@@ -173,6 +207,9 @@
     box-shadow: var(--shadow-lg);
     overflow: hidden;
     font-family: var(--font-mono);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: var(--shadow-xl), inset 0 1px 0 var(--glass-highlight);
   }
 
   .code-header {
@@ -212,6 +249,8 @@
 
   .code-content {
     padding: var(--space-6);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
   }
 
   .code-line {
@@ -244,7 +283,20 @@
 
   .floating-icon {
     position: absolute;
-    font-size: 2rem;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-glow);
     animation: float 6s ease-in-out infinite;
   }
 
@@ -340,14 +392,19 @@
   }
 
   @media (max-width: 768px) {
+    .hero {
+      min-height: auto;
+      padding-top: clamp(7rem, 22vw, 9rem);
+    }
+
     .hero-content {
       grid-template-columns: 1fr;
-      gap: var(--space-12);
+      gap: clamp(2.5rem, 8vw, 4rem);
       text-align: center;
     }
 
     .hero-title {
-      font-size: 2.5rem;
+      font-size: clamp(2.35rem, 11vw, 4rem);
     }
 
     .hero-subtitle {
@@ -364,10 +421,53 @@
 
     .visual-container {
       margin: 0 auto;
+      width: 100%;
     }
 
     .floating-icon {
       display: none;
+    }
+
+    .code-content {
+      padding: var(--space-4);
+    }
+
+    .code-line {
+      font-size: clamp(0.72rem, 2.8vw, 0.875rem);
+      white-space: nowrap;
+    }
+
+    .hero-stats {
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      flex: 1 1 90px;
+      min-width: 0;
+      padding-inline: var(--space-2);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-actions {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-icon,
+    .particle {
+      animation: none;
     }
   }
 </style>

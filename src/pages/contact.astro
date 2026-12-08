@@ -108,9 +108,9 @@ import Footer from "../components/Footer.astro";
               </div>
               <h3>Call Us</h3>
               <p>
-                <a href="tel:+918271103014">+91 82711 03014</a><br />
+                <a href="tel:+916297769455">+91 6297769455</a><br />
               </p>
-              <a href="tel:+918271103014" class="btn btn-ghost">Call Now</a>
+              <a href="tel:+916297769455" class="btn btn-ghost">Call Now</a>
             </div>
 
             <div class="social-links card">
@@ -220,17 +220,56 @@ import Footer from "../components/Footer.astro";
                 </div>
 
                 <div class="form-group">
-                  <label for="year">Academic Year</label>
-                  <select id="year" name="year">
-                    <option value="">Select your year</option>
-                    <option value="first">First Year</option>
-                    <option value="second">Second Year</option>
-                    <option value="third">Third Year</option>
-                    <option value="final">Final Year</option>
-                    <option value="postgrad">Post Graduate</option>
-                    <option value="faculty">Faculty</option>
-                    <option value="other">Other</option>
-                  </select>
+                  <label id="year-label" for="year">Academic Year</label>
+                  <div class="year-select" data-year-select>
+                    <select
+                      id="year"
+                      name="year"
+                      class="year-native-select"
+                      aria-hidden="true"
+                      tabindex="-1"
+                    >
+                      <option value="">Select your year</option>
+                      <option value="first">First Year</option>
+                      <option value="second">Second Year</option>
+                      <option value="third">Third Year</option>
+                      <option value="final">Final Year</option>
+                      <option value="postgrad">Post Graduate</option>
+                      <option value="faculty">Faculty</option>
+                      <option value="other">Other</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      class="year-select-trigger"
+                      aria-labelledby="year-label year-selected"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-controls="year-options"
+                    >
+                      <span class="year-select-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                          <path d="M4 6.5h16M6 6.5v3.2a6 6 0 0012 0V6.5M8 17.5h8M12 13.5v4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </span>
+                      <span id="year-selected" class="year-select-value">Select your year</span>
+                      <span class="year-select-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                          <path d="m6 9 6 6 6-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </span>
+                    </button>
+
+                    <ul id="year-options" class="year-select-menu" role="listbox" tabindex="-1" hidden>
+                      <li id="year-option-first" role="option" data-value="first" aria-selected="false">First Year</li>
+                      <li id="year-option-second" role="option" data-value="second" aria-selected="false">Second Year</li>
+                      <li id="year-option-third" role="option" data-value="third" aria-selected="false">Third Year</li>
+                      <li id="year-option-final" role="option" data-value="final" aria-selected="false">Final Year</li>
+                      <li id="year-option-postgrad" role="option" data-value="postgrad" aria-selected="false">Post Graduate</li>
+                      <li id="year-option-faculty" role="option" data-value="faculty" aria-selected="false">Faculty</li>
+                      <li id="year-option-other" role="option" data-value="other" aria-selected="false">Other</li>
+                    </ul>
+                  </div>
                 </div>
 
                 <div class="form-group">
@@ -608,6 +647,193 @@ import Footer from "../components/Footer.astro";
     min-height: 120px;
   }
 
+  .year-select {
+    position: relative;
+    z-index: 4;
+  }
+
+  .year-native-select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .year-select-trigger {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    color: var(--text-primary);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(0, 212, 255, 0.1), transparent 42%),
+      radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.1), transparent 45%),
+      rgba(255, 255, 255, 0.06);
+    box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  }
+
+  .year-select-trigger:hover,
+  .year-select.is-open .year-select-trigger {
+    border-color: rgba(0, 212, 255, 0.62);
+    box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.1), var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .year-select-trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .year-select-icon,
+  .year-select-chevron {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    color: var(--primary);
+  }
+
+  .year-select-icon svg,
+  .year-select-chevron svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .year-select-value {
+    flex: 1;
+    color: var(--text-primary);
+  }
+
+  .year-select-value.is-placeholder {
+    color: var(--text-secondary);
+  }
+
+  .year-select-chevron {
+    color: var(--text-secondary);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+
+  .year-select.is-open .year-select-chevron {
+    color: var(--primary);
+    transform: rotate(180deg);
+  }
+
+  .year-select-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    max-height: min(288px, 42vh);
+    overflow-y: auto;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(0, 212, 255, 0.12), transparent 48%),
+      radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.12), transparent 48%),
+      rgba(11, 16, 32, 0.9);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--glass-highlight);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    transform-origin: top center;
+    animation: year-menu-in 160ms ease-out;
+  }
+
+  .year-select[data-placement="above"] .year-select-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+    transform-origin: bottom center;
+  }
+
+  .year-select-menu[hidden] {
+    display: none;
+  }
+
+  .year-select-menu.is-closing {
+    pointer-events: none;
+    animation: year-menu-out 140ms ease-in forwards;
+  }
+
+  .year-select-menu li {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .year-select-menu li::after {
+    content: "✓";
+    margin-left: auto;
+    color: var(--primary);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .year-select-menu li:hover,
+  .year-select-menu li.is-focused {
+    background: rgba(0, 212, 255, 0.12);
+  }
+
+  .year-select-menu li[aria-selected="true"] {
+    color: var(--primary);
+    background: rgba(0, 212, 255, 0.16);
+  }
+
+  .year-select-menu li[aria-selected="true"]::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @keyframes year-menu-in {
+    from { opacity: 0; transform: translateY(-5px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes year-menu-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-5px) scale(0.98); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .year-select-trigger,
+    .year-select-chevron,
+    .year-select-menu li,
+    .year-select-menu li::after {
+      transition: none;
+    }
+
+    .year-select-menu {
+      animation: none;
+    }
+
+    .year-select-menu.is-closing {
+      animation: none;
+    }
+  }
+
   .checkbox-group {
     flex-direction: row;
     align-items: flex-start;
@@ -781,6 +1007,13 @@ import Footer from "../components/Footer.astro";
   }
 
   @media (max-width: 768px) {
+    .form-group input,
+    .form-group textarea,
+    .year-select-trigger {
+      min-height: 48px;
+      font-size: 16px;
+    }
+
     .form-row {
       grid-template-columns: 1fr;
     }
@@ -797,12 +1030,155 @@ import Footer from "../components/Footer.astro";
       padding: var(--space-6);
     }
   }
+
+  @media (max-width: 480px) {
+    .contact-form {
+      padding: var(--space-4);
+    }
+
+    .year-select-menu {
+      max-height: 45vh;
+    }
+  }
 </style>
 
 <script>
   import { addMessage } from "../db/FirebaseFunctions.js";
-  document.addEventListener("DOMContentLoaded", () => {
+  const initializeContact = () => {
     const contactForm = document.getElementById("contactForm");
+    const yearSelect = document.querySelector("[data-year-select]");
+
+    if (yearSelect) {
+      const nativeSelect = yearSelect.querySelector(".year-native-select");
+      const trigger = yearSelect.querySelector(".year-select-trigger");
+      const valueElement = yearSelect.querySelector(".year-select-value");
+      const menu = yearSelect.querySelector(".year-select-menu");
+      const options = Array.from(yearSelect.querySelectorAll('[role="option"]'));
+      let focusedIndex = -1;
+      let closeTimer;
+
+      const syncCustomSelect = () => {
+        const selectedOption = nativeSelect.options[nativeSelect.selectedIndex];
+        const isPlaceholder = !nativeSelect.value;
+
+        valueElement.textContent = selectedOption?.textContent || "Select your year";
+        valueElement.classList.toggle("is-placeholder", isPlaceholder);
+        options.forEach((option) => {
+          const isSelected = option.dataset.value === nativeSelect.value;
+          option.setAttribute("aria-selected", String(isSelected));
+        });
+      };
+
+      const setFocusedOption = (index) => {
+        focusedIndex = Math.max(0, Math.min(index, options.length - 1));
+        options.forEach((option, optionIndex) => {
+          option.classList.toggle("is-focused", optionIndex === focusedIndex);
+        });
+        if (options[focusedIndex]) {
+          menu.setAttribute("aria-activedescendant", options[focusedIndex].id);
+        }
+        options[focusedIndex]?.scrollIntoView({ block: "nearest" });
+      };
+
+      const positionMenu = () => {
+        const bounds = trigger.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - bounds.bottom;
+        const spaceAbove = bounds.top;
+        const preferredHeight = Math.min(288, window.innerHeight * 0.42);
+        yearSelect.dataset.placement =
+          spaceBelow < preferredHeight && spaceAbove > spaceBelow ? "above" : "below";
+      };
+
+      const closeMenu = (returnFocus = false) => {
+        if (menu.hidden) return;
+        yearSelect.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+        menu.classList.add("is-closing");
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => {
+          menu.hidden = true;
+          menu.classList.remove("is-closing");
+        }, 140);
+        focusedIndex = -1;
+        options.forEach((option) => option.classList.remove("is-focused"));
+        menu.removeAttribute("aria-activedescendant");
+        if (returnFocus) trigger.focus();
+      };
+
+      const openMenu = () => {
+        window.clearTimeout(closeTimer);
+        menu.classList.remove("is-closing");
+        menu.hidden = false;
+        yearSelect.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+        positionMenu();
+        const selectedIndex = options.findIndex(
+          (option) => option.dataset.value === nativeSelect.value,
+        );
+        setFocusedOption(selectedIndex >= 0 ? selectedIndex : 0);
+      };
+
+      const chooseOption = (option) => {
+        nativeSelect.value = option.dataset.value;
+        nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        syncCustomSelect();
+        closeMenu(true);
+      };
+
+      trigger.addEventListener("click", () => {
+        if (menu.hidden) openMenu();
+        else closeMenu();
+      });
+
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (menu.hidden) openMenu();
+          else setFocusedOption(focusedIndex + (event.key === "ArrowUp" ? -1 : 1));
+        } else if (event.key === "Escape" && !menu.hidden) {
+          event.preventDefault();
+          closeMenu(true);
+        }
+      });
+
+      options.forEach((option, index) => {
+        option.addEventListener("mouseenter", () => setFocusedOption(index));
+        option.addEventListener("click", () => chooseOption(option));
+      });
+
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          setFocusedOption(focusedIndex + (event.key === "ArrowUp" ? -1 : 1));
+        } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          setFocusedOption(event.key === "Home" ? 0 : options.length - 1);
+        } else if ((event.key === "Enter" || event.key === " ") && focusedIndex >= 0) {
+          event.preventDefault();
+          chooseOption(options[focusedIndex]);
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closeMenu(true);
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!yearSelect.contains(event.target)) closeMenu();
+      });
+
+      window.addEventListener("resize", () => {
+        if (!menu.hidden) positionMenu();
+      });
+
+      nativeSelect.addEventListener("change", syncCustomSelect);
+      contactForm?.addEventListener("reset", () => {
+        requestAnimationFrame(() => {
+          syncCustomSelect();
+          closeMenu();
+        });
+      });
+      syncCustomSelect();
+    }
 
     contactForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -850,5 +1226,11 @@ import Footer from "../components/Footer.astro";
           submitBtn.disabled = false;
         });
     });
-  });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeContact, { once: true });
+  } else {
+    initializeContact();
+  }
 </script>

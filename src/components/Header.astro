@@ -1,5 +1,5 @@
 ---
-
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="header">
@@ -10,9 +10,9 @@
           <img
             src="/cybercell_bcet_logo.jpg"
             alt="CyberCell BCET Logo"
-            width={64}
-            height={64}
-            style="border-radius: 10px;"
+            width={42}
+            height={42}
+            style="border-radius: 12px;"
           />
         </div>
 
@@ -22,19 +22,19 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/about" class="nav-link">About</a></li>
-        <li><a href="/events" class="nav-link">Events</a></li>
-        <li><a href="/team" class="nav-link">Team</a></li>
-        <li><a href="/alumni" class="nav-link">Alumni</a></li>
-        <li><a href="/contact" class="nav-link">Contact</a></li>
+        <li><a href="/" class:list={{ "nav-link": true, active: currentPath === "/" }}>Home</a></li>
+        <li><a href="/about" class:list={{ "nav-link": true, active: currentPath.startsWith("/about") }}>About</a></li>
+        <li><a href="/events" class:list={{ "nav-link": true, active: currentPath.startsWith("/events") }}>Events</a></li>
+        <li><a href="/team" class:list={{ "nav-link": true, active: currentPath.startsWith("/team") }}>Team</a></li>
+        <li><a href="/alumni" class:list={{ "nav-link": true, active: currentPath.startsWith("/alumni") }}>Alumni</a></li>
+        <li><a href="/contact" class:list={{ "nav-link": true, active: currentPath.startsWith("/contact") }}>Contact</a></li>
       </ul>
 
       <div class="nav-actions">
         <a href="/#contact" class="btn btn-primary">Join Us</a>
       </div>
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -44,12 +44,12 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-content">
-      <a href="/" class="mobile-link">Home</a>
-      <a href="/about" class="mobile-link">About</a>
-      <a href="/events" class="mobile-link">Events</a>
-      <a href="/team" class="mobile-link">Team</a>
-      <a href="/alumni" class="mobile-link">Alumni</a>
-      <a href="/contact" class="mobile-link">Contact</a>
+      <a href="/" class:list={{ "mobile-link": true, active: currentPath === "/" }}>Home</a>
+      <a href="/about" class:list={{ "mobile-link": true, active: currentPath.startsWith("/about") }}>About</a>
+      <a href="/events" class:list={{ "mobile-link": true, active: currentPath.startsWith("/events") }}>Events</a>
+      <a href="/team" class:list={{ "mobile-link": true, active: currentPath.startsWith("/team") }}>Team</a>
+      <a href="/alumni" class:list={{ "mobile-link": true, active: currentPath.startsWith("/alumni") }}>Alumni</a>
+      <a href="/contact" class:list={{ "mobile-link": true, active: currentPath.startsWith("/contact") }}>Contact</a>
     </div>
   </div>
 </header>
@@ -57,47 +57,66 @@
 <style>
   .header {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    right: auto;
+    width: min(calc(100% - 32px), 1280px);
+    transform: translateX(-50%);
     z-index: 1000;
-    background: rgba(10, 10, 15, 0.85);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-primary);
+    background: rgba(8, 15, 30, 0.45);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: all var(--transition-normal);
   }
 
   .header.scrolled {
-    background: rgba(10, 10, 15, 0.95);
-    box-shadow: var(--shadow-lg);
+    top: 12px;
+    background: rgba(8, 15, 30, 0.68);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
   .nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 80px;
+    height: 68px;
+    padding: 0 var(--space-4);
   }
 
   .logo {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.08rem;
     color: var(--text-primary);
     text-decoration: none;
     transition: transform var(--transition-fast);
   }
 
   .logo:hover {
-    transform: scale(1.05);
+    transform: translateY(-1px);
   }
 
   .logo-icon {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .logo-icon img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
   }
 
   .logo-text {
@@ -114,29 +133,33 @@
   .nav-links {
     display: flex;
     list-style: none;
-    gap: var(--space-8);
+    gap: var(--space-1);
+    align-items: center;
   }
 
   .nav-link {
     color: var(--text-secondary);
     font-weight: 500;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.84rem;
+    letter-spacing: 0;
     transition: all var(--transition-fast);
     position: relative;
-    padding: var(--space-2) 0;
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
   }
 
   .nav-link::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--gradient-primary);
-    transition: width var(--transition-normal);
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: inherit;
+    background: rgba(0, 212, 255, 0.12);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity var(--transition-normal), transform var(--transition-normal);
+    z-index: -1;
   }
 
   .nav-link:hover {
@@ -144,14 +167,27 @@
     transform: translateY(-1px);
   }
 
-  .nav-link:hover::after {
-    width: 100%;
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .nav-link.active {
+    color: var(--text-primary);
+    box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.14);
   }
 
   .nav-actions {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .nav-actions .btn {
+    padding: 0.62rem 1rem;
+    font-size: 0.73rem;
+    letter-spacing: 0.03em;
   }
 
   .mobile-menu-btn {
@@ -165,7 +201,9 @@
     border: none;
     cursor: pointer;
     padding: 8px;
-    border-radius: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
     transition: background-color 0.3s ease;
   }
 
@@ -197,20 +235,30 @@
 
   .mobile-menu {
     position: fixed;
-    top: 80px;
-    left: 0;
-    right: 0;
-    background: rgba(10, 10, 15, 0.98);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-primary);
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
+    top: calc(max(12px, env(safe-area-inset-top)) + 76px);
+    left: 10px;
+    right: 10px;
+    background: rgba(11, 16, 32, 0.9);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    max-height: min(70vh, 520px);
+    overflow: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
     z-index: 999;
   }
 
   .mobile-menu.active {
-    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
   }
 
   .mobile-menu-content {
@@ -227,8 +275,8 @@
     padding: var(--space-4) 0;
     border-bottom: 1px solid var(--border-secondary);
     transition: all var(--transition-fast);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    text-transform: none;
+    letter-spacing: 0;
     text-decoration: none;
   }
 
@@ -237,18 +285,23 @@
     padding-left: var(--space-4);
   }
 
+  .mobile-link.active {
+    color: var(--text-primary);
+    padding-left: var(--space-4);
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: var(--radius-lg);
+  }
+
   .mobile-cta {
     margin-top: var(--space-4);
     align-self: flex-start;
   }
 
-  @media (max-width: 1024px) {
-    .nav-links {
-      gap: var(--space-6);
+  @media (max-width: 1100px) {
+    .header {
+      width: min(calc(100% - 24px), 720px);
     }
-  }
 
-  @media (max-width: 768px) {
     .nav-links,
     .nav-actions {
       display: none;
@@ -257,19 +310,55 @@
     .mobile-menu-btn {
       display: flex;
     }
+
+    .nav {
+      height: 64px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header {
+      width: calc(100% - 16px);
+    }
+
+    .nav {
+      padding-inline: 0.65rem;
+    }
+
+    .logo {
+      font-size: 0.96rem;
+    }
+
+    .logo-icon,
+    .logo-icon img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .mobile-menu {
+      left: 8px;
+      right: 8px;
+      border-radius: 20px;
+    }
+
+    .mobile-menu-content {
+      padding: var(--space-4);
+      gap: var(--space-2);
+    }
+
+    .mobile-link {
+      min-height: 44px;
+      padding: var(--space-3) var(--space-2);
+    }
   }
 </style>
 
 <script>
   // Wait for DOM to be fully loaded
   window.addEventListener("load", function () {
-    console.log("Header script loaded"); // Debug log
-
     const header = document.querySelector(".header");
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
-
-    console.log("Elements found:", { header, mobileMenuBtn, mobileMenu }); // Debug log
 
     // Header scroll effect
     window.addEventListener("scroll", function () {
@@ -286,18 +375,20 @@
         e.preventDefault();
         e.stopPropagation();
 
-        console.log("Mobile menu button clicked"); // Debug log
-
         const isActive = mobileMenuBtn.classList.contains("active");
 
         if (isActive) {
           mobileMenuBtn.classList.remove("active");
           mobileMenu.classList.remove("active");
-          console.log("Menu closed"); // Debug log
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+          document.body.classList.remove("menu-open");
         } else {
           mobileMenuBtn.classList.add("active");
           mobileMenu.classList.add("active");
-          console.log("Menu opened"); // Debug log
+          mobileMenuBtn.setAttribute("aria-expanded", "true");
+          mobileMenuBtn.setAttribute("aria-label", "Close navigation menu");
+          document.body.classList.add("menu-open");
         }
       });
     }
@@ -306,9 +397,11 @@
     const mobileLinks = document.querySelectorAll(".mobile-link, .mobile-cta");
     mobileLinks.forEach(function (link) {
       link.addEventListener("click", function () {
-        console.log("Mobile link clicked"); // Debug log
         mobileMenuBtn?.classList.remove("active");
         mobileMenu?.classList.remove("active");
+        mobileMenuBtn?.setAttribute("aria-expanded", "false");
+        mobileMenuBtn?.setAttribute("aria-label", "Open navigation menu");
+        document.body.classList.remove("menu-open");
       });
     });
 
@@ -323,10 +416,25 @@
           !isClickOnButton &&
           mobileMenu.classList.contains("active")
         ) {
-          console.log("Clicked outside, closing menu"); // Debug log
           mobileMenuBtn.classList.remove("active");
           mobileMenu.classList.remove("active");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+          document.body.classList.remove("menu-open");
         }
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mobileMenu?.classList.contains("active")) {
+        mobileMenuBtn?.click();
+        mobileMenuBtn?.focus();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1100 && mobileMenu?.classList.contains("active")) {
+        mobileMenuBtn?.click();
       }
     });
   });

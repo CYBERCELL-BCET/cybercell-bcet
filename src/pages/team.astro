@@ -74,7 +74,7 @@ const hiddenMentorNames = new Set([
                 }
               >
                 <div class="member-avatar">
-                  <img src={leader.imageUrl} alt="Technical Lead" />
+                  <img src={leader.imageUrl} alt="Technical Lead" loading="lazy" />
                 </div>
                 <div class="member-info">
                   <h3>{leader.name}</h3>
@@ -138,6 +138,7 @@ const hiddenMentorNames = new Set([
                   <img
                     src={mediaHandler.imageUrl}
                     alt={mediaHandler.socialName}
+                    loading="lazy"
                   />
                 </div>
                 <div class="member-info">
@@ -171,7 +172,7 @@ const hiddenMentorNames = new Set([
               <div class="member-card mini card">
                 {/* {mentor.imgUrl && (
                   <div class="member-avatar mini">
-                    <img src={mentor.imgUrl} alt="Core Member" />
+                    <img src={mentor.imgUrl} alt="Core Member" loading="lazy" />
                   </div>
                 )} */}
                 <div class="member-info">

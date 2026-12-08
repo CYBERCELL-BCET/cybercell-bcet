@@ -24,6 +24,7 @@ const batch2027 = organizers
     role: "",
     department: member.department,
   }));
+
 ---
 
 <section id="team" class="section">
@@ -128,12 +129,42 @@ const batch2027 = organizers
         }
       </div>
     </div>
+
   </div>
 
   <div class="join-team">
+    <div class="join-team-eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3.5 20a5.5 5.5 0 0 1 11 0" />
+        <path d="M16 5a3 3 0 0 1 0 6M17 14a5.5 5.5 0 0 1 3.5 6" />
+      </svg>
+      <span>Join the Next Generation</span>
+    </div>
     <h3>Want to Join Our Team?</h3>
     <p>We're always looking for passionate individuals to join our mission</p>
-    <button class="btn btn-primary">Apply Now</button>
+    <div class="join-team-signals" aria-label="What you can do with CyberCell">
+      <span class="join-team-signal signal-learn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 19 6v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span>Learn</span>
+      </span>
+      <span class="join-team-signal signal-innovate">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+        </svg>
+        <span>Innovate</span>
+      </span>
+      <span class="join-team-signal signal-defend">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="10" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+        </svg>
+        <span>Defend</span>
+      </span>
+    </div>
   </div>
 </section>
 
@@ -269,34 +300,174 @@ const batch2027 = organizers
   }
 
   .join-team {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: clamp(3rem, 7vw, 6rem) auto 0;
     text-align: center;
-    padding: var(--space-12);
-    background: var(--gradient-primary);
-    border-radius: 20px;
-    color: white;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: clamp(28px, 4vw, 32px);
+    background:
+      radial-gradient(circle at 8% 0%, rgba(0, 212, 255, 0.13), transparent 34%),
+      radial-gradient(circle at 92% 100%, rgba(139, 92, 246, 0.14), transparent 36%),
+      rgba(14, 22, 38, 0.62);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 24px 70px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .join-team::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.08), transparent 30% 70%, rgba(255, 255, 255, 0.03));
+    pointer-events: none;
+  }
+
+  .join-team-eyebrow,
+  .join-team-signals,
+  .join-team-cta {
+    position: relative;
+    z-index: 1;
+  }
+
+  .join-team-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(213, 246, 255, 0.82);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .join-team-eyebrow svg,
+  .join-team-signal svg,
+  .join-team-cta svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .join-team-eyebrow svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--primary);
+    stroke-width: 1.6;
   }
 
   .join-team h3 {
-    font-size: 2rem;
-    margin-bottom: var(--space-4);
-    color: white;
+    margin-bottom: clamp(0.75rem, 2vw, 1rem);
+    color: transparent;
+    background: linear-gradient(110deg, #f4fbff 15%, var(--primary) 58%, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.08;
   }
 
   .join-team p {
-    font-size: 1.125rem;
-    margin-bottom: var(--space-6);
-    color: rgba(255, 255, 255, 0.9);
+    max-width: 620px;
+    margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    line-height: 1.6;
   }
 
-  .join-team .btn {
-    background: white;
-    color: var(--primary);
-    border: none;
+  .join-team-signals {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 3vw, 2rem);
+    flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
   }
 
-  .join-team .btn:hover {
-    background: rgba(255, 255, 255, 0.9);
+  .join-team-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .join-team-signal svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 1.7;
+  }
+
+  .signal-learn svg {
     color: var(--primary);
+  }
+
+  .signal-innovate svg {
+    color: #a78bfa;
+  }
+
+  .signal-defend svg {
+    color: #71e0a3;
+  }
+
+  .join-team-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-width: 150px;
+    min-height: 3rem;
+    padding: 0.8rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(110deg, #00b8dc, #6366f1 85%);
+    box-shadow: 0 10px 28px rgba(0, 188, 220, 0.2);
+    font-weight: 700;
+    transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  }
+
+  .join-team-cta svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke-width: 1.8;
+    transition: transform 220ms ease;
+  }
+
+  .join-team-cta:hover {
+    color: white;
+    background: linear-gradient(110deg, #14cbea, #7c6cf2 85%);
+    box-shadow: 0 14px 32px rgba(0, 188, 220, 0.28);
+    transform: translateY(-2px);
+  }
+
+  .join-team-cta:hover svg {
+    transform: translateX(3px);
+  }
+
+  .join-team-cta:focus-visible {
+    outline: 2px solid #bff6ff;
+    outline-offset: 4px;
+  }
+
+  .join-team-cta:active {
+    transform: translateY(0);
   }
 
   @media (max-width: 768px) {
@@ -310,10 +481,32 @@ const batch2027 = organizers
 
     .join-team {
       padding: var(--space-8);
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
     }
 
     .join-team h3 {
-      font-size: 1.5rem;
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    .join-team-signals {
+      gap: 0.9rem 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .join-team-cta,
+    .join-team-cta svg {
+      transition: none;
+    }
+
+    .join-team-cta:hover,
+    .join-team-cta:active {
+      transform: none;
+    }
+
+    .join-team-cta:hover svg {
+      transform: none;
     }
   }
 </style>

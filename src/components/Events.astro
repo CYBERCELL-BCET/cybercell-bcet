@@ -15,9 +15,19 @@ import events from "../data/events.json";
     <div class="events-grid">
       {
         events.map((event) => (
-          <div class={event.isFeatured ? "event-card featured" : "event-card"}>
-            {event.isFeatured && <div class="event-badge">Featured</div>}
-            <div class="event-date">
+          <div
+            class={
+              event.isFeatured && event.name !== "Cyberverse 2K25"
+                ? "event-card featured"
+                : "event-card"
+            }
+          >
+            {event.isFeatured && event.name !== "Cyberverse 2K25" && (
+              <div class="event-badge">Featured</div>
+            )}
+            <div
+              class={event.name === "CYBERVERSE 2K27" ? "event-date event-date-tba" : "event-date"}
+            >
               <span class="month">{event.month}</span>
               <span class="day">{event.date}</span>
             </div>
@@ -30,7 +40,7 @@ import events from "../data/events.json";
                 ))}
               </div>
             </div>
-            {event.isUpcoming && (
+            {event.isUpcoming && event.name !== "Cyberverse 2K25" && (
               <div class="event-cta">
                 <a href={event.link} class="btn btn-primary">
                   Register Now
@@ -108,6 +118,28 @@ import events from "../data/events.json";
     margin-bottom: var(--space-6);
     color: var(--bg-primary);
     font-weight: 700;
+  }
+
+  .event-date-tba {
+    width: 80px;
+    height: 80px;
+    padding: var(--space-2);
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .event-date-tba .month,
+  .event-date-tba .day {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    text-transform: uppercase;
   }
 
   .month {

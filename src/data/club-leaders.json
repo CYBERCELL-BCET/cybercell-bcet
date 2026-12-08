@@ -10,16 +10,6 @@
         "skillTag": ["React Native" , "Java" , "Docker"]
     },
     {
-        "name": "Khushi Singh",
-        "designation": "Joint Student Chief Coordinator",
-        "description": "Specializing in network security and digital forensics with multiple certifications.",
-        "linkedin": "",
-        "github": "",
-        "imageUrl": "/Khushi Singh.jpeg",
-        "collegeYrDept":"Final Yr. CSE",
-        "skillTag": ["ReactJS" , "Github" , "Java"]
-    },
-    {
         "name": "Satyam Utsav",
         "designation": "Joint Student Chief Coordinator",
         "description": "Supporting the leadership team in coordinating CyberCell activities and initiatives.",
@@ -28,5 +18,15 @@
         "imageUrl": "/Satyam Utsav.jpeg",
         "collegeYrDept": "Final Yr. CSE",
         "skillTag": ["Cybersecurity", "Web Administration", "Event Coordination"]
+    },
+    {
+        "name": "Khushi Singh",
+        "designation": "Joint Student Chief Coordinator",
+        "description": "Specializing in network security and digital forensics with multiple certifications.",
+        "linkedin": "",
+        "github": "",
+        "imageUrl": "/Khushi Singh.jpeg",
+        "collegeYrDept":"Final Yr. CSE",
+        "skillTag": ["ReactJS" , "Github" , "Java"]
     }
 ]
